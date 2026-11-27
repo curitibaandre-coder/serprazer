@@ -1,5 +1,6 @@
 import Script from "next/script";
 import BotaoCheckout from "./BotaoCheckout";
+import EventoPixel from "./EventoPixel";
 
 export const metadata = {
   title: "Meu Desejo Também Importa",
@@ -39,6 +40,8 @@ export default function ProximoPasso() {
       <link rel="dns-prefetch" href="https://images.converteai.net" />
       <link rel="dns-prefetch" href="https://m3u8.vturb.net" />
       <link rel="dns-prefetch" href="https://license.vturb.com" />
+
+      <EventoPixel evento="ViewContent" />
 
       <header className="topbar">
         <div className="topbar-in">

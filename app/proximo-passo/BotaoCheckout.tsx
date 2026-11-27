@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { rastrear } from "@/lib/pixel";
 
 const CHAVE = "ser-vsl-botao-liberado";
 
@@ -84,7 +85,7 @@ export default function BotaoCheckout({
   if (!visivel) return null;
 
   return (
-    <a className="btn btn-verde btn-checkout entra" href={link}>
+    <a className="btn btn-verde btn-checkout entra" href={link} onClick={() => rastrear("InitiateCheckout")}>
       Comprar agora
     </a>
   );

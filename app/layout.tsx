@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
+import { META_PIXEL_ID } from "@/lib/pixel";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -35,6 +36,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // a variavel da fonte fica no <html>: globals.css monta --texto e --display
     // em :root, e um var() so enxerga o que foi definido no proprio escopo ou acima
     <html lang="pt-BR" className={montserrat.variable}>
+      <head>
+        {/* Meta Pixel: inline no <head> pra fbq existir antes de qualquer evento do funil */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL_ID}');fbq('track','PageView');`,
+          }}
+        />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            alt=""
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+          />
+        </noscript>
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -12,6 +12,7 @@ import {
   type ProcessoId,
   type Respostas,
 } from "@/lib/quiz";
+import { rastrear, rastrearCustom } from "@/lib/pixel";
 
 const MAX_POR_PERGUNTA = 2;
 const LINK_VSL = "/proximo-passo";
@@ -85,6 +86,7 @@ export default function Quiz() {
 
   function concluir() {
     enviarLead(perfil, respostas);
+    rastrear("Lead");
     irPara("resultado");
   }
 
@@ -120,7 +122,12 @@ export default function Quiz() {
       </header>
 
       <main>
-        {etapa === "abertura" && <Abertura onComecar={() => irPara("perfil")} />}
+        {etapa === "abertura" && <Abertura
+            onComecar={() => {
+              rastrearCustom("QuizIniciado");
+              irPara("perfil");
+            }}
+          />}
 
         {etapa === "perfil" && (
           <FormPerfil
