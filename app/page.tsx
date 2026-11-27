@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Donut, { type FatiaDonut } from "@/components/Donut";
 import {
   CATEGORIAS,
@@ -13,6 +13,7 @@ import {
   type Respostas,
 } from "@/lib/quiz";
 import { rastrear, rastrearCustom } from "@/lib/pixel";
+import { capturarParametros, comParametros } from "@/lib/rastreio";
 
 const MAX_POR_PERGUNTA = 2;
 const LINK_VSL = "/proximo-passo";
@@ -40,6 +41,12 @@ export default function Quiz() {
   const [perfil, setPerfil] = useState<Perfil>(PERFIL_VAZIO);
   const [indice, setIndice] = useState(0);
   const [respostas, setRespostas] = useState<Respostas>({});
+  const leadDisparado = useRef(false);
+
+  // guarda as UTMs do anuncio pra levar ate o checkout
+  useEffect(() => {
+    capturarParametros();
+  }, []);
 
   const pergunta = PERGUNTAS[indice];
   const selecionadas = respostas[pergunta?.id] ?? [];
@@ -86,7 +93,7 @@ export default function Quiz() {
 
   function concluir() {
     enviarLead(perfil, respostas);
-    rastrear("Lead");
+    rastrearCustom("QuizConcluido");
     irPara("resultado");
   }
 
@@ -134,7 +141,14 @@ export default function Quiz() {
             perfil={perfil}
             setPerfil={setPerfil}
             completo={perfilCompleto}
-            onAvancar={() => irPara("perguntas")}
+            onAvancar={() => {
+              // Lead = formulario de cadastro respondido (uma vez so, mesmo se ela voltar)
+              if (!leadDisparado.current) {
+                leadDisparado.current = true;
+                rastrear("Lead");
+              }
+              irPara("perguntas");
+            }}
           />
         )}
 
@@ -539,7 +553,14 @@ function Resultado({ perfil, resultado }: { perfil: Perfil; resultado: ReturnTyp
           entender mais sobre o desejo sexual e construir ferramentas para lidar com a dificuldade
           mais importante no seu caso.
         </p>
-        <a className="btn btn-verde" href={LINK_VSL}>
+        <a
+          className="btn btn-verde"
+          href={LINK_VSL}
+          onClick={(e) => {
+            e.preventDefault();
+            window.location.href = comParametros(LINK_VSL);
+          }}
+        >
           Ver o próximo passo
         </a>
       </section>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { rastrear } from "@/lib/pixel";
+import { capturarParametros, comParametros } from "@/lib/rastreio";
 
 const CHAVE = "ser-vsl-botao-liberado";
 
@@ -10,8 +11,8 @@ type PlayerVturb = HTMLElement & { currentTime?: number };
 /**
  * Botao do checkout da Eduzz.
  *
- * - Repassa a query string da pagina (utm_*, fbclid etc.) para o checkout,
- *   pra venda ficar atribuida ao anuncio.
+ * - Repassa os parametros do anuncio (utm_*, src, sck, fbclid...), guardados
+ *   desde a entrada no quiz, para o checkout. Ver lib/rastreio.ts.
  * - `segundos` > 0 esconde o botao ate esse ponto do VIDEO (tempo do pitch),
  *   lido do player do VTurb. Quem pausa nao ve o botao antes da hora.
  *   Uma vez liberado, fica liberado nas proximas visitas.
@@ -31,14 +32,9 @@ export default function BotaoCheckout({
   const [visivel, setVisivel] = useState(segundos <= 0);
 
   useEffect(() => {
-    const atual = new URLSearchParams(window.location.search);
-    if ([...atual.keys()].length) {
-      const url = new URL(href);
-      atual.forEach((v, k) => {
-        if (!url.searchParams.has(k)) url.searchParams.set(k, v);
-      });
-      setLink(url.toString());
-    }
+    // utm_*, src, sck, fbclid... que vieram do anuncio, pelo quiz, ate a Eduzz
+    capturarParametros();
+    setLink(comParametros(href));
   }, [href]);
 
   useEffect(() => {
