@@ -13,8 +13,8 @@ const VTURB_PLAYER_JS =
 
 const CHECKOUT_URL = "https://chk.eduzz.com/G92K5367WE";
 
-/** Segundos do video ate o botao aparecer. 0 = aparece desde o inicio. */
-const SEGUNDOS_PARA_BOTAO = 0;
+/** Segundos de VIDEO assistido ate o botao aparecer (2 min). 0 = desde o inicio. */
+const SEGUNDOS_PARA_BOTAO = 120;
 
 /**
  * Destino do CTA do quiz: mini VSL (roteiro em
