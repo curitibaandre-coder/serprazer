@@ -84,7 +84,7 @@ export default function BotaoCheckout({
   if (!visivel) return null;
 
   return (
-    <a className="btn btn-checkout entra" href={link}>
+    <a className="btn btn-verde btn-checkout entra" href={link}>
       Comprar agora
     </a>
   );

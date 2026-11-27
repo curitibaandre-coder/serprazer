@@ -415,6 +415,7 @@ function Resultado({ perfil, resultado }: { perfil: Perfil; resultado: ReturnTyp
           O desejo quase nunca é afetado por uma coisa só. Estes são os quatro fatores que mais
           influenciam, e o peso de cada um no que você respondeu.
         </p>
+        <BotaoIrParaFinal />
       </section>
 
       <section className="res-hero entra" aria-label="Distribuição dos fatores">
@@ -499,6 +500,7 @@ function Resultado({ perfil, resultado }: { perfil: Perfil; resultado: ReturnTyp
           </div>
           <p className="fator-texto">{predominante.texto}</p>
         </article>
+        <BotaoIrParaFinal />
       </section>
 
       <section className="stack">
@@ -516,7 +518,7 @@ function Resultado({ perfil, resultado }: { perfil: Perfil; resultado: ReturnTyp
           ))}
       </section>
 
-      <section className="cta-final">
+      <section className="cta-final" id="proximo-passo">
         <h2 className="h-secao">
           Agora que você entendeu mais o que está acontecendo, vamos para o próximo passo
         </h2>
@@ -530,10 +532,21 @@ function Resultado({ perfil, resultado }: { perfil: Perfil; resultado: ReturnTyp
           entender mais sobre o desejo sexual e construir ferramentas para lidar com a dificuldade
           mais importante no seu caso.
         </p>
-        <a className="btn" href={LINK_VSL}>
+        <a className="btn btn-verde" href={LINK_VSL}>
           Ver o próximo passo
         </a>
       </section>
+    </div>
+  );
+}
+
+/** Botões do topo e do meio do resultado: descem até o bloco final, que leva à VSL. */
+function BotaoIrParaFinal() {
+  return (
+    <div className="acoes-resultado">
+      <a className="btn btn-verde" href="#proximo-passo">
+        Ver o próximo passo
+      </a>
     </div>
   );
 }
